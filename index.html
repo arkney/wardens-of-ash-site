@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wardens of Ash: Co-op Dark Fantasy on Roblox</title>
+<meta name="description" content="Wardens of Ash is a co-op dark fantasy action RPG on Roblox. Survive the Horde with up to 3 friends, slay the Ash Lord and build your Warden across 250 levels. Free to play.">
+<meta property="og:title" content="Wardens of Ash">
+<meta property="og:description" content="Survive the Horde. Break the curse. Co-op dark fantasy on Roblox.">
+<meta property="og:image" content="img/01a-horde-coop.jpg">
+<meta name="theme-color" content="#0a0706">
+<link rel="icon" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<style>
+/* Wardens of Ash tanıtım sitesi. Tasarım dili valorlands.com ve arkneyorbit.com ile aynı aile: cam paneller, bulanık üst
+   çubuk, oyun karesiyle açılış, kaydırınca beliren bölümler. Renkler oyunun kendisi: kül, kor, sönük altın.
+   Yazı tipleri Cinzel (başlık) ve Noto Sans (gövde), ikisi de OFL, fonts/ altında Latin + Türkçe alt kümesi. */
+@font-face { font-family: "Cinzel"; src: url("fonts/Cinzel.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Noto Sans"; src: url("fonts/NotoSans.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --bg: #0a0706;
+  --ink: #f1e4d4;
+  --ink-dim: #b8a593;
+  --ember: #e8823a;
+  --ember-hi: #f7b46a;
+  --ember-dark: #9a4a1e;
+  --glass: rgba(24, 17, 14, .62);
+  --glass-hi: rgba(38, 26, 20, .72);
+  --edge: rgba(232, 130, 58, .16);
+  --edge-hi: rgba(232, 130, 58, .45);
+  --r-lg: 18px;
+  --r-md: 12px;
+  --wrap: 1160px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 16px/1.65 "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background:
+    radial-gradient(1100px 650px at 85% -10%, rgba(232, 130, 58, .11), transparent 60%),
+    radial-gradient(900px 600px at -10% 40%, rgba(196, 54, 26, .08), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--ember-hi); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, .brand { font-family: "Cinzel", Georgia, serif; letter-spacing: .02em; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.08; margin: .2em 0 .35em; font-weight: 800; }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.15; margin: 0 0 .5em; font-weight: 700; }
+h3 { font-size: 1.15rem; margin: 0 0 .35em; font-weight: 700; }
+.ember { color: var(--ember); }
+.dim { color: var(--ink-dim); }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+.eyebrow, .tag { text-transform: uppercase; letter-spacing: .2em; font-size: .76rem; color: var(--ember); font-weight: 600; }
+
+/* ---------- Üst çubuk ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(8, 5, 4, .62);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid rgba(232, 130, 58, .10);
+}
+.site-header .wrap { display: flex; align-items: center; gap: 22px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 800; font-size: 1.1rem; }
+.brand img { width: 34px; height: 34px; border-radius: 9px; }
+.brand:hover { text-decoration: none; color: var(--ember-hi); }
+.nav { display: flex; align-items: center; gap: 22px; margin-left: auto; font-size: .95rem; }
+.nav a { color: var(--ink-dim); }
+.nav a:hover { color: var(--ink); text-decoration: none; }
+.nav .btn { padding: 8px 16px; min-height: 40px; color: #1c0d05; }
+.nav .btn:hover { color: #1c0d05; }
+.lang { display: flex; border: 1px solid var(--edge); border-radius: 999px; overflow: hidden; }
+.lang button { all: unset; cursor: pointer; padding: 5px 11px; font-size: .8rem; font-weight: 700; color: var(--ink-dim); letter-spacing: .06em; }
+.lang button[aria-pressed="true"] { background: rgba(232, 130, 58, .22); color: var(--ink); }
+.lang button:focus-visible { outline: 2px solid var(--ember); outline-offset: -2px; }
+@media (max-width: 760px) { .nav a:not(.btn) { display: none; } .site-header .wrap { gap: 12px; } .nav { gap: 12px; } }
+@media (max-width: 400px) { .brand span { display: none; } }
+
+/* ---------- Düğmeler ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; min-height: 52px;
+  border-radius: var(--r-md); font-weight: 700; color: #1c0d05; border: 1px solid transparent;
+  background: linear-gradient(180deg, var(--ember-hi), var(--ember));
+  box-shadow: 0 10px 30px -14px rgba(232, 130, 58, .8);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.btn:hover { text-decoration: none; transform: translateY(-1px); filter: brightness(1.06); box-shadow: 0 14px 36px -12px rgba(232, 130, 58, .9); }
+.btn-ghost { background: rgba(255, 255, 255, .03); color: var(--ink); border-color: var(--edge); box-shadow: none; }
+.btn-ghost:hover { border-color: var(--edge-hi); box-shadow: none; }
+.btn small { display: block; font-size: .72rem; font-weight: 500; opacity: .8; line-height: 1.1; }
+.btn span { line-height: 1.15; text-align: left; }
+.btn svg { width: 22px; height: 22px; flex: none; }
+.btn-lg { min-height: 58px; padding: 12px 30px; font-size: 1.08rem; }
+
+/* ---------- Yüzeyler ---------- */
+.plate {
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, var(--glass-hi), var(--glass));
+  border: 1px solid var(--edge);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 50px -28px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 210, 170, .05);
+}
+
+/* ---------- Açılış ---------- */
+.hero { position: relative; overflow: hidden; padding: 64px 0 56px; isolation: isolate; }
+.hero-bg { position: absolute; inset: -40px; background: url("img/s-horde.jpg") center/cover; filter: blur(28px) brightness(.32) saturate(1.2); transform: scale(1.1); z-index: -2; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, var(--bg)); z-index: -1; }
+.hero-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; }
+.hero-logo { width: min(340px, 80%); margin: 0 0 10px -6px; filter: drop-shadow(0 8px 24px rgba(0, 0, 0, .8)); }
+.hero p.lead { font-size: 1.1rem; color: var(--ink-dim); max-width: 34em; margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 14px; }
+.hero-note { font-size: .9rem; color: var(--ink-dim); margin: 0; }
+.device {
+  border-radius: 24px; padding: 10px; background: #0b0807;
+  border: 1px solid rgba(232, 130, 58, .3);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9), 0 0 90px -30px rgba(232, 100, 40, .45);
+}
+.device img { border-radius: 16px; aspect-ratio: 16 / 9; object-fit: cover; }
+.kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 44px; }
+.kpi .plate { padding: 18px 20px; text-align: center; }
+.kpi b { display: block; font-family: "Cinzel", serif; font-size: 1.9rem; color: var(--ember); line-height: 1.1; }
+.kpi span { color: var(--ink-dim); font-size: .92rem; }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 32px; } .hero { padding-top: 36px; } }
+@media (max-width: 720px) { .kpi { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .actions .btn { width: 100%; justify-content: center; } }
+
+/* ---------- Bölümler ---------- */
+.section { padding: 84px 0; }
+.section.tight { padding-top: 0; }
+.section-head { max-width: 42em; margin-bottom: 34px; }
+.section-head p { color: var(--ink-dim); margin: 0; }
+.center { text-align: center; }
+.center .section-head { margin-left: auto; margin-right: auto; }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.step { padding: 24px; }
+.step .num { font-family: "Cinzel", serif; font-size: 2.2rem; line-height: 1; color: var(--ember); opacity: .85; display: block; margin-bottom: 12px; }
+.step p { color: var(--ink-dim); margin: 0; }
+
+.feature-rows { display: grid; gap: 22px; }
+.feature { display: grid; grid-template-columns: 1.1fr 1fr; gap: 34px; align-items: center; padding: 22px; }
+.feature:nth-child(even) { grid-template-columns: 1fr 1.1fr; }
+.feature:nth-child(even) .feature-img { order: 2; }
+.feature-img img { border-radius: var(--r-md); aspect-ratio: 16 / 9; object-fit: cover; }
+.feature p { color: var(--ink-dim); margin: 0; }
+.feature .tag { display: inline-block; margin-bottom: 6px; }
+@media (max-width: 820px) { .feature, .feature:nth-child(even) { grid-template-columns: 1fr; gap: 18px; } .feature:nth-child(even) .feature-img { order: 0; } }
+
+.more { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.more .plate { padding: 22px; border-top: 2px solid rgba(232, 130, 58, .55); }
+.more p { margin: 0; color: var(--ink-dim); font-size: .95rem; }
+
+.classes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.cls { padding: 24px 22px; position: relative; overflow: hidden; }
+.cls::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--c); }
+.cls::after { content: ""; position: absolute; inset: -40% -20% auto auto; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(var(--c), transparent 70%); opacity: .14; pointer-events: none; }
+.cls .tag { color: var(--c); }
+.cls h3 { font-size: 1.35rem; margin: 6px 0 8px; }
+.cls p { margin: 0; color: var(--ink-dim); font-size: .95rem; }
+@media (max-width: 1000px) { .more, .classes, .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .more, .classes, .steps { grid-template-columns: 1fr; } }
+
+/* Galeri: kaydırmalı şerit, cam oklar, ilerleme çizgisi */
+.carousel { position: relative; }
+.gallery {
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(80%, 560px); gap: 18px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain;
+  scrollbar-width: none; padding: 4px 2px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
+}
+.gallery::-webkit-scrollbar { display: none; }
+.gallery button { all: unset; cursor: zoom-in; scroll-snap-align: center; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--edge); box-shadow: 0 18px 40px -26px rgba(0, 0, 0, .9); }
+.gallery button:focus-visible { outline: 2px solid var(--ember); }
+.gallery img { aspect-ratio: 16 / 9; object-fit: cover; transition: transform .35s ease; }
+.gallery button:hover img { transform: scale(1.03); }
+.car-btn {
+  position: absolute; top: 50%; transform: translateY(-62%); z-index: 2;
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  color: var(--ink); background: rgba(16, 11, 9, .74); border: 1px solid var(--edge-hi);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: opacity .2s ease, background .2s ease;
+}
+.car-btn:hover { background: rgba(232, 130, 58, .24); }
+.car-btn svg { width: 20px; height: 20px; }
+.car-btn[disabled] { opacity: 0; pointer-events: none; }
+.car-prev { left: -10px; }
+.car-next { right: -10px; }
+.car-bar { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+.car-track { flex: 1; height: 3px; border-radius: 3px; background: rgba(232, 130, 58, .14); overflow: hidden; }
+.car-fill { height: 100%; width: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--ember-dark), var(--ember-hi)); transform-origin: left; transform: scaleX(.17); transition: transform .15s linear; }
+.car-count { font-family: "Cinzel", serif; font-size: .9rem; color: var(--ink-dim); min-width: 4.5em; text-align: right; }
+.car-count b { color: var(--ember); }
+@media (max-width: 720px) { .car-btn { display: none; } }
+dialog { border: 0; padding: 0; background: transparent; max-width: min(1280px, 94vw); }
+dialog::backdrop { background: rgba(0, 0, 0, .86); }
+dialog img { border-radius: 12px; box-shadow: 0 20px 80px #000; }
+
+/* Kodlar */
+.codes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 820px; margin: 0 auto; }
+.code { display: flex; align-items: center; gap: 16px; padding: 18px 20px; text-align: left; }
+.code b { font: 700 1.25rem/1 ui-monospace, Consolas, monospace; letter-spacing: .08em; color: var(--ember-hi); }
+.code span { color: var(--ink-dim); font-size: .9rem; display: block; margin-top: 4px; }
+.code div { flex: 1; }
+.code button { all: unset; cursor: pointer; font-size: .82rem; font-weight: 700; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--edge-hi); color: var(--ink); }
+.code button:hover { background: rgba(232, 130, 58, .18); }
+.code button:focus-visible { outline: 2px solid var(--ember); }
+@media (max-width: 640px) { .codes { grid-template-columns: 1fr; } }
+
+.cta { padding: 46px 28px; text-align: center; position: relative; overflow: hidden; }
+.cta::before { content: ""; position: absolute; inset: 0; background: url("img/s-boss.jpg") center/cover; opacity: .22; filter: blur(2px); z-index: -1; }
+.cta .actions { justify-content: center; }
+.cta p { margin: 0; }
+
+/* ---------- Alt bilgi ---------- */
+.site-footer { border-top: 1px solid rgba(232, 130, 58, .10); padding: 34px 0 44px; color: var(--ink-dim); font-size: .9rem; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 30px; align-items: center; }
+.site-footer small { flex-basis: 100%; opacity: .75; }
+.footer-nav { display: flex; flex-wrap: wrap; gap: 18px; margin-left: auto; }
+.footer-nav a { color: var(--ink-dim); }
+
+/* ---------- Dil ---------- */
+[data-lang="tr"] .en { display: none !important; }
+[data-lang="en"] .tr { display: none !important; }
+
+/* ---------- Kaydırınca belirme ---------- */
+.rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.rv.in { opacity: 1; transform: none; }
+.no-js .rv { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body data-lang="en">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/icon-180.png" alt="" width="34" height="34"><span>Wardens of Ash</span></a>
+    <nav class="nav">
+      <a href="#game"><span class="en">Game</span><span class="tr">Oyun</span></a>
+      <a href="#classes"><span class="en">Classes</span><span class="tr">Sınıflar</span></a>
+      <a href="#screens"><span class="en">Screenshots</span><span class="tr">Görüntüler</span></a>
+      <a href="#codes"><span class="en">Codes</span><span class="tr">Kodlar</span></a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-set="en" aria-pressed="true">EN</button>
+        <button type="button" data-set="tr" aria-pressed="false">TR</button>
+      </div>
+      <a class="btn js-play" href="#" target="_blank" rel="noopener"><span class="en">Play free</span><span class="tr">Ücretsiz oyna</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-grid">
+    <div class="rv">
+      <img class="hero-logo" src="img/logo.webp" alt="Wardens of Ash" width="720" height="368">
+      <div class="eyebrow"><span class="en">Co-op dark fantasy &middot; on Roblox</span><span class="tr">Ortak oynanan karanlık fantastik &middot; Roblox'ta</span></div>
+      <h1>
+        <span class="en">Survive the Horde.<br><span class="ember">Break the curse.</span></span>
+        <span class="tr">Sürüye karşı dayan.<br><span class="ember">Laneti kır.</span></span>
+      </h1>
+      <p class="lead">
+        <span class="en">Hundreds of enemies, one last fortress and up to 3 friends at your side. Short co-op runs with auto-attack: you move, your weapon does the rest. Everything you earn stays with your Warden.</span>
+        <span class="tr">Yüzlerce düşman, son kalan kale ve yanında en fazla 3 arkadaşın. Otomatik saldırılı kısa ortak koşular: sen hareket et, silahın gerisini halleder. Kazandığın her şey Muhafızında kalır.</span>
+      </p>
+      <div class="actions">
+        <a class="btn btn-lg js-play" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>
+          <span><small class="en">Play free on</small><small class="tr">Ücretsiz oyna</small>Roblox</span>
+        </a>
+        <a class="btn btn-ghost btn-lg js-discord" href="#" target="_blank" rel="noopener" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 5.3A17 17 0 0 0 15.8 4l-.5 1a15.6 15.6 0 0 0-6.6 0l-.5-1A17 17 0 0 0 4 5.3C1.4 9.2.7 13 1 16.8a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 12 0l.4.3a11 11 0 0 1-1.7.8l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.2-3-11.5ZM8.7 14.5c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/></svg>
+          <span><small class="en">Join the</small><small class="tr">Topluluğa katıl</small>Discord</span>
+        </a>
+      </div>
+      <p class="hero-note"><span class="en">Free to play. Solo works too.</span><span class="tr">Ücretsiz. Tek başına da oynanır.</span></p>
+    </div>
+    <div class="device rv"><img src="img/s-horde.jpg" alt="A Warden surrounded by the Horde" width="1280" height="720"></div>
+  </div>
+  <div class="wrap kpi rv" id="game">
+    <div class="plate"><b>4</b><span class="en">players per party</span><span class="tr">kişilik parti</span></div>
+    <div class="plate"><b>250</b><span class="en">levels to climb</span><span class="tr">seviye</span></div>
+    <div class="plate"><b>10</b><span class="en">chapters, 3 difficulties</span><span class="tr">bölüm, 3 zorluk</span></div>
+    <div class="plate"><b>320</b><span class="en">Ash Tree nodes</span><span class="tr">düğümlü Kül Ağacı</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div class="eyebrow"><span class="en">One run, a few minutes</span><span class="tr">Bir koşu, birkaç dakika</span></div>
+      <h2><span class="en">Easy to start. Hard to put down.</span><span class="tr">Başlaması kolay. Bırakması zor.</span></h2>
+      <p><span class="en">No combo lists, no long tutorial. Step through the gate and you are in the fight within seconds.</span><span class="tr">Kombo listesi yok, uzun eğitim yok. Kapıdan geç, saniyeler içinde savaştasın.</span></p>
+    </div>
+    <div class="steps">
+      <div class="plate step rv"><span class="num">I</span><h3><span class="en">Party up</span><span class="tr">Partini kur</span></h3><p><span class="en">Step into the Ash Gate ring with up to 3 friends, or go alone. Pick a chapter and a difficulty.</span><span class="tr">En fazla 3 arkadaşınla Kül Kapısı çemberine gir ya da tek git. Bölüm ve zorluk seç.</span></p></div>
+      <div class="plate step rv"><span class="num">II</span><h3><span class="en">Survive the Horde</span><span class="tr">Sürüye dayan</span></h3><p><span class="en">Move and dodge, your attacks fire on their own. Every level up, pick one of three power cards.</span><span class="tr">Hareket et ve kaç, saldırıların kendiliğinden çıkar. Her seviyede üç güç kartından birini seç.</span></p></div>
+      <div class="plate step rv"><span class="num">III</span><h3><span class="en">Slay the Ash Lord</span><span class="tr">Kül Lordu'nu devir</span></h3><p><span class="en">Beat the boss, grab your loot and carry it back to town. Your Warden keeps everything.</span><span class="tr">Boss'u yen, ganimetini al, kasabaya dön. Muhafızın her şeyi saklar.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div class="eyebrow"><span class="en">Why you keep coming back</span><span class="tr">Neden geri dönersin</span></div>
+      <h2><span class="en">A whole RPG behind every run</span><span class="tr">Her koşunun arkasında koca bir RPG</span></h2>
+      <p><span class="en">Every hit, every drop and every upgrade is decided on the server, so progress is fair for everyone.</span><span class="tr">Her vuruş, her ganimet ve her güçlendirme sunucuda belirlenir; ilerleme herkes için adil.</span></p>
+    </div>
+    <div class="feature-rows">
+      <article class="plate feature rv">
+        <div class="feature-img"><img src="img/s-boss.jpg" alt="Fighting the Ash Lord in the middle of the Horde" loading="lazy" width="1280" height="720"></div>
+        <div><span class="tag"><span class="en">Co-op</span><span class="tr">Ortak oyun</span></span><h3><span class="en">Better with friends</span><span class="tr">Arkadaşlarla daha iyi</span></h3><p><span class="en">Up to four Wardens share one battlefield against the same Horde, with the Ash Lord waiting at the end. Every Warden takes their own rewards home.</span><span class="tr">Dört Muhafıza kadar aynı sürüye karşı aynı savaş alanında dövüşür, sonunda Kül Lordu bekler. Her Muhafız kendi ödülünü eve götürür.</span></p></div>
+      </article>
+      <article class="plate feature rv">
+        <div class="feature-img"><img src="img/s-loot.jpg" alt="Inventory with Ancient and Legendary items" loading="lazy" width="1280" height="720"></div>
+        <div><span class="tag"><span class="en">Loot</span><span class="tr">Ganimet</span></span><h3><span class="en">Loot that matters</span><span class="tr">Anlamlı ganimet</span></h3><p><span class="en">Gear from Common to Ancient with rolled affixes, signature Uniques and four item sets. Push your favourites further at the Blacksmith.</span><span class="tr">Sıradandan Kadime, rastgele niteliklerle ekipman; imza Eşsizler ve dört set. Sevdiğin parçaları Demircide daha da güçlendir.</span></p></div>
+      </article>
+      <article class="plate feature rv">
+        <div class="feature-img"><img src="img/s-tree.jpg" alt="The Ash Tree passive skill window" loading="lazy" width="1280" height="720"></div>
+        <div><span class="tag"><span class="en">Progression</span><span class="tr">İlerleme</span></span><h3><span class="en">Build your Warden</span><span class="tr">Muhafızını kur</span></h3><p><span class="en">250 levels, a 320-node Ash Tree and permanent Seals at milestone levels. Save up to three builds and switch in town.</span><span class="tr">250 seviye, 320 düğümlü Kül Ağacı ve dönüm seviyelerinde kalıcı Mühürler. Üç dizilim kaydet, kasabada değiştir.</span></p></div>
+      </article>
+      <article class="plate feature rv">
+        <div class="feature-img"><img src="img/s-market.jpg" alt="The cross-server Market window" loading="lazy" width="1280" height="720"></div>
+        <div><span class="tag"><span class="en">Economy</span><span class="tr">Ekonomi</span></span><h3><span class="en">Trade and sell</span><span class="tr">Takas et, sat</span></h3><p><span class="en">List and buy items on the cross-server Market, or trade face to face in town. Your best drop might be someone else's missing piece.</span><span class="tr">Sunucular arası Pazarda ilan ver ve satın al ya da kasabada yüz yüze takas yap. Senin fazlan başkasının eksik parçası olabilir.</span></p></div>
+      </article>
+      <article class="plate feature rv">
+        <div class="feature-img"><img src="img/s-town.jpg" alt="The town with the merchant, the blacksmith and the Ash Gate" loading="lazy" width="1280" height="720"></div>
+        <div><span class="tag"><span class="en">Town</span><span class="tr">Kasaba</span></span><h3><span class="en">The last fortress</span><span class="tr">Son kale</span></h3><p><span class="en">Between runs, the walled town is home: the merchant, the blacksmith, leaderboards, daily goals and the Ash Gate where every party sets out.</span><span class="tr">Koşular arasında surlu kasaba evin: tüccar, demirci, sıralamalar, günlük hedefler ve her partinin yola çıktığı Kül Kapısı.</span></p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div class="eyebrow"><span class="en">Endgame</span><span class="tr">Oyun sonu</span></div>
+      <h2><span class="en">There is always a harder fight</span><span class="tr">Her zaman daha zor bir savaş var</span></h2>
+    </div>
+    <div class="more">
+      <div class="plate rv"><h3><span class="en">Nightmare +N</span><span class="tr">Kâbus +N</span></h3><p><span class="en">Normal, Hard and Nightmare, then Nightmare +N for those who want more.</span><span class="tr">Normal, Zor ve Kâbus; daha fazlasını isteyenler için Kâbus +N.</span></p></div>
+      <div class="plate rv"><h3><span class="en">The Crypt</span><span class="tr">Mahzen</span></h3><p><span class="en">A 2-4 player boss dungeon with real mechanics: lanterns, shields, twin seals.</span><span class="tr">Gerçek mekanikli 2-4 kişilik boss zindanı: fenerler, kalkan, ikiz mühür.</span></p></div>
+      <div class="plate rv"><h3><span class="en">Ash Seal</span><span class="tr">Kül Mührü</span></h3><p><span class="en">A 30-tier timed challenge with curses and a seasonal leaderboard.</span><span class="tr">Lanetli, süreli 30 kademe ve sezonluk sıralama.</span></p></div>
+      <div class="plate rv"><h3><span class="en">Daily goals</span><span class="tr">Günlük hedefler</span></h3><p><span class="en">Daily and weekly quests, streaks, reputation and titles.</span><span class="tr">Günlük ve haftalık görevler, seri, itibar ve unvanlar.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="classes">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div class="eyebrow"><span class="en">Four classes, one Warden</span><span class="tr">Dört sınıf, tek Muhafız</span></div>
+      <h2><span class="en">Pick your fighting style</span><span class="tr">Dövüş tarzını seç</span></h2>
+      <p><span class="en">Switch class any time in town. Each class has its own mastery to earn.</span><span class="tr">Sınıfını kasabada istediğin an değiştir. Her sınıfın kazanılacak kendi ustalığı var.</span></p>
+    </div>
+    <div class="classes">
+      <div class="plate cls rv" style="--c:#c9733a"><span class="tag"><span class="en">Tank</span><span class="tr">Tank</span></span><h3>Ashguard</h3><p><span class="en">Soaks up damage as ash, then releases it in a shockwave.</span><span class="tr">Aldığı hasarı kül olarak biriktirir, şok dalgasıyla salar.</span></p></div>
+      <div class="plate cls rv" style="--c:#e8552a"><span class="tag"><span class="en">Melee</span><span class="tr">Yakın dövüş</span></span><h3>Cinderblade</h3><p><span class="en">Builds ember momentum while moving. Stop, and it fades.</span><span class="tr">Hareket ettikçe kor ivmesi biriktirir; durursa söner.</span></p></div>
+      <div class="plate cls rv" style="--c:#e6b04a"><span class="tag"><span class="en">Support</span><span class="tr">Destek</span></span><h3>Lanternbearer</h3><p><span class="en">A lantern light that burns the curse and heals allies.</span><span class="tr">Feneri laneti yakar, dostları iyileştirir.</span></p></div>
+      <div class="plate cls rv" style="--c:#a865c9"><span class="tag"><span class="en">Ranged magic</span><span class="tr">Uzak büyü</span></span><h3>Hexwright</h3><p><span class="en">Grows stronger as the hex meter fills, at a cost to itself.</span><span class="tr">Lanet ölçeri doldukça güçlenir, bedeli kendi canı.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="screens">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div class="eyebrow"><span class="en">Real in-game captures</span><span class="tr">Gerçek oyun içi kareler</span></div>
+      <h2><span class="en">Screenshots</span><span class="tr">Görüntüler</span></h2>
+    </div>
+    <div class="carousel rv">
+      <button class="car-btn car-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="car-btn car-next" type="button" aria-label="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="gallery" tabindex="0" aria-label="Screenshots">
+        <button type="button"><img src="img/01a-horde-coop.jpg" alt="Survive the Horde" loading="lazy" width="1280" height="720"></button>
+        <button type="button"><img src="img/02-boss.jpg" alt="Slay the Ash Lord" loading="lazy" width="1280" height="720"></button>
+        <button type="button"><img src="img/01b-loot-levels.jpg" alt="Legendary loot" loading="lazy" width="1280" height="720"></button>
+        <button type="button"><img src="img/03-ash-tree.jpg" alt="Build your Warden" loading="lazy" width="1280" height="720"></button>
+        <button type="button"><img src="img/04-town-gate.jpg" alt="Party up at the Ash Gate" loading="lazy" width="1280" height="720"></button>
+        <button type="button"><img src="img/05-market.jpg" alt="Trade and sell" loading="lazy" width="1280" height="720"></button>
+      </div>
+      <div class="car-bar"><div class="car-track"><div class="car-fill"></div></div><div class="car-count"><b>1</b> / 6</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight center" id="codes">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div class="eyebrow"><span class="en">Free rewards</span><span class="tr">Ücretsiz ödüller</span></div>
+      <h2><span class="en">Codes</span><span class="tr">Kodlar</span></h2>
+      <p><span class="en">Redeem them in the Community window in town.</span><span class="tr">Kasabadaki Topluluk penceresinden kullan.</span></p>
+    </div>
+    <div class="codes">
+      <div class="plate code rv"><div><b>KULMUHAFIZI</b><span><span class="en">75 Ash</span><span class="tr">75 Kül</span></span></div><button type="button" data-copy="KULMUHAFIZI"><span class="en">Copy</span><span class="tr">Kopyala</span></button></div>
+      <div class="plate code rv"><div><b>ILKKOR</b><span><span class="en">50 Ash + 1 Ember Essence, until 31 Jan 2027</span><span class="tr">50 Kül + 1 Kor Özü, 31 Ocak 2027'ye kadar</span></span></div><button type="button" data-copy="ILKKOR"><span class="en">Copy</span><span class="tr">Kopyala</span></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="plate cta rv">
+      <h2><span class="en">The last fortress needs you, Warden</span><span class="tr">Son kale seni bekliyor, Muhafız</span></h2>
+      <p class="dim"><span class="en">Grab your friends. The gate is open.</span><span class="tr">Arkadaşlarını topla. Kapı açık.</span></p>
+      <div class="actions">
+        <a class="btn btn-lg js-play" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>
+          <span><small class="en">Play free on</small><small class="tr">Ücretsiz oyna</small>Roblox</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Arkney Interactive</span>
+    <nav class="footer-nav">
+      <a class="js-play" href="#" target="_blank" rel="noopener">Roblox</a>
+      <a class="js-discord" href="#" target="_blank" rel="noopener" hidden>Discord</a>
+      <a href="#codes"><span class="en">Codes</span><span class="tr">Kodlar</span></a>
+    </nav>
+    <small><span class="en">Wardens of Ash is an experience on Roblox. Not affiliated with or endorsed by Roblox Corporation.</span><span class="tr">Wardens of Ash bir Roblox deneyimidir. Roblox Corporation ile bağlantılı değildir.</span></small>
+  </div>
+</footer>
+
+<dialog id="lb"><img alt=""></dialog>
+
+<script>
+// Bağlantılar: Discord daveti hazır olunca DISCORD_URL'yi doldur (boşken Discord düğmeleri gizli kalır).
+const PLAY_URL = "https://www.roblox.com/games/70945942312245/Wardens-of-Ash";
+const DISCORD_URL = "";
+
+document.querySelectorAll(".js-play").forEach(a => a.href = PLAY_URL);
+if (DISCORD_URL) document.querySelectorAll(".js-discord").forEach(a => { a.href = DISCORD_URL; a.hidden = false; });
+
+// Dil: kayıtlı seçim, yoksa tarayıcı dili
+function setLang(l) {
+  document.body.dataset.lang = l;
+  document.documentElement.lang = l;
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.set === l)));
+  try { localStorage.setItem("woa-lang", l); } catch (e) {}
+}
+let saved = null;
+try { saved = localStorage.getItem("woa-lang"); } catch (e) {}
+setLang(saved || ((navigator.language || "").toLowerCase().startsWith("tr") ? "tr" : "en"));
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.set)));
+
+// Kaydırınca belirme
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { rootMargin: "0px 0px -8% 0px" }) : null;
+document.querySelectorAll(".rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+
+// Galeri: oklar, ilerleme çizgisi, büyütme
+const gal = document.querySelector(".gallery");
+const items = [...gal.children];
+const prev = document.querySelector(".car-prev"), next = document.querySelector(".car-next");
+const fill = document.querySelector(".car-fill"), count = document.querySelector(".car-count b");
+function step(dir) { gal.scrollBy({ left: dir * (items[0].getBoundingClientRect().width + 18), behavior: "smooth" }); }
+prev.addEventListener("click", () => step(-1));
+next.addEventListener("click", () => step(1));
+function sync() {
+  const max = gal.scrollWidth - gal.clientWidth;
+  const p = max > 0 ? gal.scrollLeft / max : 1;
+  const idx = Math.round(p * (items.length - 1));
+  fill.style.transform = "scaleX(" + ((idx + 1) / items.length) + ")";
+  count.textContent = idx + 1;
+  prev.disabled = gal.scrollLeft < 4;
+  next.disabled = gal.scrollLeft > max - 4;
+}
+gal.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
+window.addEventListener("resize", sync);
+sync();
+const lb = document.getElementById("lb");
+items.forEach(b => b.addEventListener("click", () => {
+  const img = b.querySelector("img");
+  lb.querySelector("img").src = img.src;
+  lb.querySelector("img").alt = img.alt;
+  lb.showModal();
+}));
+lb.addEventListener("click", () => lb.close());
+
+// Kod kopyalama
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); } catch (e) { return; }
+  const old = b.innerHTML;
+  b.textContent = document.body.dataset.lang === "tr" ? "Kopyalandı" : "Copied";
+  setTimeout(() => b.innerHTML = old, 1400);
+}));
+</script>
+</body>
+</html>
